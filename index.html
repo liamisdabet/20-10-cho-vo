@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp 20/10 cho vợ eo 💐</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            height: 100vh;
+            background: linear-gradient(180deg, #ffd6e0, #fff0f6, #ffffff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: "Poppins", "Segoe UI", sans-serif;
+        }
+
+        .envelope {
+            width: 320px;
+            height: 220px;
+            background: #ffafc0;
+            position: relative;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            animation: float 3s ease-in-out infinite;
+            transition: transform 0.8s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: #ff7fa3;
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top;
+            transition: transform 1s ease;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+
+        .letter {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 280px;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            transition: all 1s ease;
+        }
+
+        .letter h2 {
+            color: #e34b75;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .letter p {
+            color: #333;
+            line-height: 1.6;
+            font-size: 15px;
+            text-align: justify;
+        }
+
+        .letter .signature {
+            margin-top: 16px;
+            text-align: right;
+            font-weight: 600;
+            color: #b13d5e;
+        }
+
+        .hearts {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+        }
+
+        .heart {
+            width: 12px;
+            height: 12px;
+            background: #ff5a79;
+            transform: rotate(45deg);
+            animation: floatHeart 2s infinite ease-in-out;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: "";
+            width: 12px;
+            height: 12px;
+            background: #ff5a79;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .heart::before {
+            top: -6px;
+            left: 0;
+        }
+
+        .heart::after {
+            left: 6px;
+            top: 0;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: rotate(45deg) translateY(0);
+                opacity: 1;
+            }
+
+            100% {
+                transform: rotate(45deg) translateY(-20px);
+                opacity: 0.3;
+            }
+        }
+
+
+        .open .flap {
+            transform: rotateX(180deg);
+        }
+
+        .open .letter {
+            top: 50%;
+            opacity: 1;
+        }
+
+        .open .envelope {
+            transform: scale(1.05);
+        }
+
+        .hint {
+            position: absolute;
+            bottom: 40px;
+            font-size: 14px;
+            color: #c75d7b;
+            animation: fade 2s infinite;
+        }
+
+        @keyframes fade {
+
+            0%,
+            100% {
+                opacity: 0.5;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="envelope" id="envelope">
+        <div class="flap"></div>
+        <div class="letter">
+            <h2>Gửi em – ming iu của anh 💖</h2>
+            <p>
+                Hôm nay là 20/10, anh sẽ gửi cho vợ những lời chúc hehe
+                <br><br>
+                Cảm ơn em đã luôn bên anh, nhẹ nhàng, kiên nhẫn và ấm áp.
+                Em khiến mọi ngày của anh trở nên ý nghĩa hơn, và mỗi khi nghĩ đến em, anh lại thấy lòng mình dịu lại.
+                <br><br>
+                Chúc em luôn xinh đẹp, bình an và hạnh phúc — không chỉ hôm nay mà là cả những ngày sau này, cùng anh
+                nhé moahhhhh
+            </p>
+            <p class="signature">— chong cua emmm 💌</p>
+        </div>
+        <div class="hearts">
+            <div class="heart"></div>
+            <div class="heart" style="animation-delay:0.4s"></div>
+            <div class="heart" style="animation-delay:0.8s"></div>
+        </div>
+    </div>
+    <div class="hint">💌 Bấm zô đây nè vk 💌</div>
+
+    <script>
+        const envelope = document.getElementById("envelope");
+        envelope.addEventListener("click", () => {
+            envelope.classList.toggle("open");
+        });
+    </script>
+</body>
+
+</html>
